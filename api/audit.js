@@ -11,10 +11,10 @@
 // Variables (Production), then redeploy. No paid plan needed (Hobby).
 
 const MODELS = [
-  "recursive/flint-v1.0:free",
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "qwen/qwen-2.5-72b-instruct:free",
   "google/gemma-4-26b-a4b-it:free",
+  "google/gemma-4-31b-it:free",
+  "recursive/flint-v1.1:free",
+  "baidu/ernie-5.5-flash-preview:free",
 ];
 
 // Best-effort guards. Serverless instances do not share memory, so these are
