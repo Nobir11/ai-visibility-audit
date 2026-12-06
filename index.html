@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>AI Visibility Audit — Does AI Mention Your Business?</title>
+<meta name="description" content="Free 2-minute audit: check whether ChatGPT, Perplexity and Gemini mention your business. Get a score out of 100, priority fixes and a 7-day sprint. Free, no sign-up.">
+<meta property="og:title" content="AI Visibility Audit — Does AI Mention Your Business?">
+<meta property="og:description" content="Free 2-minute audit: check whether ChatGPT, Perplexity and Gemini mention your business. Get a score out of 100, priority fixes and a 7-day sprint. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Visibility Audit — Does AI Mention Your Business?">
+<meta name="twitter:description" content="Free 2-minute audit: check whether ChatGPT, Perplexity and Gemini mention your business. Get a score out of 100, priority fixes and a 7-day sprint. Free, no sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,480;0,9..144,560;0,9..144,640;1,9..144,480;1,9..144,560&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF; --muted-bg:#FAFAFA; --warm:#FFF7F0;
+  --ink:#111111; --secondary:#5F666E; --line:#ECECEC;
+  --orange:#FF6A00; --orange-hover:#E05E00;
+  --error:#D92D20; --green:#067647; --amber:#B54708; --red:#B42318;
+  --shadow:0 1px 2px rgba(17,17,17,.04),0 12px 32px rgba(17,17,17,.07);
+  --radius:12px;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-sans:"Manrope",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-sans);background:var(--white);color:var(--ink);font-size:16px;line-height:1.65;letter-spacing:-0.011em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"ss01" 1,"cv05" 1}
+::selection{background:var(--orange);color:#fff}
+h1,h2{font-family:var(--font-display);font-optical-sizing:auto;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7.2vw,74px);font-weight:560;letter-spacing:-0.028em;line-height:0.98}
+h2{font-size:27px;font-weight:560;letter-spacing:-0.018em;line-height:1.18}
+h3{font-family:var(--font-sans);font-weight:700;margin:0;letter-spacing:-0.014em}
+p{text-wrap:pretty}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.col-audit{max-width:720px;margin:0 auto}
+.col-results{max-width:880px;margin:0 auto}
+.label{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow{color:var(--orange);display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before,.eyebrow::after{content:"";width:26px;height:1px;background:var(--orange);opacity:.55}
+/* Header */
+.topbar{position:sticky;top:0;z-index:40;background:var(--white);border-bottom:1px solid var(--line);height:64px}
+.topbar-in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wordmark{font-family:var(--font-display);font-weight:640;font-size:20px;letter-spacing:-0.02em;line-height:1;text-decoration:none;white-space:nowrap}
+.wordmark em{font-style:italic;font-weight:560;color:var(--orange)}
+.wordmark .wm-dot{color:var(--orange)}
+.top-links{display:flex;gap:28px;align-items:center}
+.top-links a{font-size:13.5px;font-weight:700;letter-spacing:-0.005em;color:var(--ink);text-decoration:none}
+.top-links a:hover{color:var(--orange)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;letter-spacing:-0.012em;border-radius:10px;transition:background .18s ease-out,opacity .18s ease-out,transform .18s ease-out;font-size:15.5px}
+.btn-primary{background:var(--orange);color:#fff;height:52px;padding:0 28px}
+.btn-primary:hover{background:var(--orange-hover)}
+.btn-primary[disabled]{background:#E5E7EB;color:#9CA3AF;cursor:not-allowed}
+.btn-secondary{background:var(--white);border:1px solid var(--line);color:var(--ink);height:44px;padding:0 20px;font-size:14px}
+.btn-secondary:hover{border-color:#111}
+.btn-secondary[disabled]{opacity:.5;cursor:not-allowed}
+.text-btn{background:none;border:0;cursor:pointer;font-size:14px;font-weight:700;letter-spacing:-0.008em;color:var(--ink);padding:6px 2px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#D1D5DB}
+.text-btn:hover{text-decoration-color:var(--ink)}
+/* Hero */
+.hero{padding:72px 0 40px;text-align:center}
+.hero h1{margin:20px 0 20px}
+.hero h1 .accent{color:var(--orange);font-style:italic;font-weight:480}
+.subhead{font-size:18px;font-weight:500;color:var(--secondary);max-width:580px;margin:0 auto;line-height:1.62;letter-spacing:-0.012em}
+.trust{font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.05em;color:var(--secondary);margin:20px 0 0}
+.hero-link{font-size:14px;font-weight:700;margin-top:12px;display:inline-block}
+/* Cards */
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}
+.card + .card{margin-top:20px}
+.card-head{margin-bottom:20px}
+.card-head p{color:var(--secondary);font-size:14.5px;font-weight:500;line-height:1.6;margin:7px 0 0}
+/* Form */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700;letter-spacing:-0.006em}
+.field input,.field textarea{width:100%;border:1px solid var(--line);background:var(--white);border-radius:10px;padding:12px 14px;min-height:48px;outline:none;transition:border-color .15s ease-out;font-size:15.5px;font-weight:500;letter-spacing:-0.01em}
+.field input::placeholder,.field textarea::placeholder{color:#9AA1A9;font-weight:500}
+.field textarea{min-height:88px;resize:vertical;line-height:1.58}
+.field input:focus,.field textarea:focus{border-color:#111}
+.field input.invalid,.field textarea.invalid{border-color:var(--error)}
+.field-err{font-size:13px;color:var(--error);display:none;line-height:1.45}
+.field-err.show{display:block}
+.hint{font-size:13px;font-style:italic;font-family:var(--font-display);font-weight:480;color:var(--secondary);letter-spacing:0}
+.comp-toggle{margin-top:20px}
+.comp-fields{display:none;margin-top:16px}
+.comp-fields.open{display:grid;gap:16px}
+.step-tag{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary);margin-bottom:10px}
+/* Signals */
+.progress-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.progress-meta .count{font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.04em;color:var(--secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.progress-track{height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:18px}
+.progress-track i{display:block;height:100%;background:var(--ink);transition:width .2s ease-out}
+.helper{font-family:var(--font-display);font-style:italic;font-weight:480;font-size:15.5px;color:var(--secondary);margin:0 0 20px;letter-spacing:0}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.qrow:last-of-type{border-bottom:0}
+.qrow .qtext{flex:1;min-width:0}
+.qrow .qtext p{margin:0;font-size:15.5px;font-weight:600;letter-spacing:-0.012em;line-height:1.48}
+.qrow .qtext small{display:block;font-weight:500;color:var(--secondary);font-size:13.5px;margin-top:3px;line-height:1.55}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:0 0 auto;background:var(--white)}
+.seg button{border:0;background:transparent;cursor:pointer;font-size:13px;font-weight:700;color:var(--secondary);border-radius:999px;padding:8px 14px;min-height:36px;transition:background .15s ease-out,color .15s ease-out;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button.sel{background:#111;color:#fff}
+.step-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+/* Pipeline */
+.pipe-wrap{max-width:560px;margin:0 auto;padding:72px 0 80px;text-align:left}
+.pipe-wrap h2{font-size:34px;letter-spacing:-0.022em}
+.pipe-wrap .subhead{margin:12px 0 36px;font-size:16px}
+.pipe{list-style:none;margin:0;padding:0}
+.pstep{display:flex;gap:16px;align-items:flex-start;padding:13px 0}
+.pdot{width:28px;height:28px;flex:0 0 28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;font-weight:600;color:#C4C9D1;background:var(--white);transition:all .18s ease-out;margin-top:1px}
+.pstep.active .pdot{border-color:#111;color:#111}
+.pstep.done .pdot{background:#111;border-color:#111;color:#fff}
+.pstep .plabel{font-size:15.5px;font-weight:600;letter-spacing:-0.01em;color:#C4C9D1;display:block;line-height:1.45;transition:color .18s ease-out}
+.pstep.active .plabel{color:var(--ink)}
+.pstep.done .plabel{color:var(--ink)}
+.pstep .pstatus{font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--secondary);display:block;min-height:20px}
+.dots::after{content:"";animation:dots 1s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+/* Views */
+.view{display:none}
+.view.on{display:block}
+.fade{animation:fadeIn .18s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+/* Results */
+.score-card{text-align:center}
+.ring-wrap{width:160px;height:160px;margin:8px auto 6px;position:relative}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-num strong{font-family:var(--font-display);font-weight:560;font-size:76px;line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.ring-num span{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--secondary)}
+.verdict-word{font-family:var(--font-display);font-style:italic;font-weight:560;font-size:28px;letter-spacing:-0.015em;margin-top:12px}
+.diagnosis{color:var(--secondary);font-size:16px;font-weight:500;line-height:1.62;max-width:520px;margin:10px auto 0}
+.honesty{font-size:13px;color:var(--secondary);margin:16px auto 0;max-width:520px}
+.how-link{font-size:13.5px;font-weight:700;display:inline-block;margin-top:8px}
+.cat-rows{margin-top:28px;text-align:left;border-top:1px solid var(--line)}
+.cat-row{padding:14px 0;border-bottom:1px solid var(--line)}
+.cat-row:last-child{border-bottom:0}
+.cat-row-head{display:flex;justify-content:space-between;font-size:14.5px;font-weight:700;letter-spacing:-0.01em;margin-bottom:8px}
+.cat-row-head .sc{font-family:var(--font-mono);font-size:12.5px;font-weight:500;color:var(--secondary);font-variant-numeric:tabular-nums}
+.cat-bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.cat-bar i{display:block;height:100%;background:#111;border-radius:4px;width:0;transition:width .5s ease-out}
+.cat-bar i.weakest{background:var(--orange)}
+/* Fixes */
+.fix{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.fix:last-of-type{border-bottom:0}
+.fix-num{font-family:var(--font-display);font-style:italic;font-weight:560;font-size:22px;color:var(--orange);flex:0 0 38px;padding-top:0;font-variant-numeric:tabular-nums;line-height:1.2}
+.fix h3{font-size:16.5px;font-weight:700;letter-spacing:-0.014em}
+.fix .why{font-size:14.5px;font-weight:500;color:var(--secondary);margin:5px 0 0;line-height:1.6}
+.fix .action{font-size:14.5px;font-weight:500;margin:5px 0 0;line-height:1.6}
+.effort{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-top:10px;color:var(--secondary)}
+.more-fixes{display:none}
+.more-fixes.open{display:block}
+.show-all-row{padding-top:18px;text-align:left}
+/* Sprint */
+.day-row{border-bottom:1px solid var(--line)}
+.day-row:last-of-type{border-bottom:0}
+.day-head{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;cursor:pointer;text-align:left;padding:15px 0;font-size:15.5px}
+.day-head .d{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--secondary);flex:0 0 56px}
+.day-head .t{flex:1;font-weight:600;letter-spacing:-0.01em}
+.day-head .plus{font-size:18px;color:var(--secondary);line-height:1;flex:0 0 auto}
+.day-detail{display:none;padding:0 0 16px 70px;font-size:14.5px;font-weight:500;line-height:1.62;color:var(--secondary)}
+.day-detail.open{display:block}
+.retest{font-family:var(--font-display);font-style:italic;font-weight:480;font-size:15px;color:var(--secondary);margin:18px 0 0;background:var(--muted-bg);border-radius:10px;padding:14px 16px;line-height:1.55}
+/* Tabs / prompts */
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;font-size:14px;font-weight:700;letter-spacing:-0.008em;color:var(--secondary);padding:10px 14px;margin-bottom:-1px;white-space:nowrap}
+.tabs button.sel{color:var(--ink);border-bottom-color:#111}
+.prompt-box{background:var(--muted-bg);border-radius:10px;padding:20px 22px}
+.prompt-box p{margin:0 0 12px;font-family:var(--font-display);font-weight:480;font-size:16.5px;line-height:1.55;letter-spacing:-0.005em}
+.prompt-box p:last-child{margin-bottom:0}
+.prompt-actions{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.tip{font-size:13.5px;font-weight:500;color:var(--secondary);margin:14px 0 0;line-height:1.6}
+/* Lead card */
+.included{list-style:none;margin:16px 0 22px;padding:0}
+.included li{font-size:15px;font-weight:500;letter-spacing:-0.008em;padding:8px 0;border-bottom:1px solid var(--line)}
+.included li:last-child{border-bottom:0}
+.microcopy{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.03em;color:var(--secondary);text-align:center;margin:12px 0 0}
+.thanks{font-family:var(--font-display);font-weight:560;font-size:19px;letter-spacing:-0.012em;text-align:center;padding:28px 0 8px;line-height:1.4}
+/* Deep dive */
+.dd-head{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;background:none;border:0;cursor:pointer;text-align:left;padding:0}
+.dd-head h2{font-size:23px}
+.dd-head .plus{font-size:22px;color:var(--secondary);line-height:1;flex:0 0 auto}
+.dd-body{display:none;margin-top:18px}
+.dd-body.open{display:block}
+.dd-body .intro{font-size:15px;font-weight:500;color:var(--secondary);margin:0 0 18px;line-height:1.62}
+.dd-body input[type="password"]{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;outline:none;font-size:14px;font-family:var(--font-mono);letter-spacing:.01em}
+.dd-body input[type="password"]:focus{border-color:#111}
+.dd-keybox{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.dd-keybox.open{display:block}
+.privacy{font-size:13px;font-weight:500;color:var(--secondary);margin:8px 0 0;line-height:1.6}
+.privacy a{font-weight:700;color:var(--ink)}
+.ai-status{font-size:13.5px;font-weight:600;margin-top:12px;min-height:20px}
+.ai-out{margin-top:18px;font-size:15px;line-height:1.68;display:none}
+.ai-out.show{display:block}
+.ai-out h4{font-family:var(--font-display);font-weight:560;font-size:19px;letter-spacing:-0.012em;margin:20px 0 6px}
+.ai-out h4:first-child{margin-top:0}
+.ai-out ul{margin:6px 0 10px;padding-left:20px}
+.ai-out li{margin-bottom:4px}
+.ai-out p{margin:0 0 10px}
+.dd-foot{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--secondary);margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+/* Footer */
+.site-footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 32px;font-size:13px;font-weight:500;color:var(--secondary);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.site-footer .f-brand{font-family:var(--font-display);font-weight:640;font-size:15px;letter-spacing:-0.015em;color:var(--ink)}
+.site-footer .f-brand em{font-style:italic;font-weight:560;color:var(--orange)}
+.result-actions{display:flex;gap:28px;justify-content:center;padding:26px 0 6px}
+/* How it works */
+.hiw-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-top:48px}
+.close-x{background:none;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:16px;line-height:1;flex:0 0 auto;color:var(--ink)}
+.close-x:hover{border-color:#111}
+.hiw-sub{color:var(--secondary);font-size:17px;font-weight:500;line-height:1.62;margin:14px 0 0;max-width:600px}
+.hiw-steps{margin-top:36px}
+.hiw-step{display:flex;gap:22px;padding:24px 0;border-top:1px solid var(--line)}
+.hiw-step:last-child{border-bottom:1px solid var(--line)}
+.hiw-step .n{font-family:var(--font-display);font-style:italic;font-weight:560;font-size:21px;color:var(--orange);flex:0 0 40px;padding-top:0;line-height:1.25}
+.hiw-step h3{font-size:17.5px;font-weight:700;letter-spacing:-0.014em}
+.hiw-step p{font-size:15px;font-weight:500;color:var(--secondary);margin:5px 0 0;line-height:1.62}
+.hiw-sec{margin-top:48px}
+.hiw-sec h2{margin-bottom:14px}
+.example-box{background:var(--muted-bg);border-radius:10px;padding:20px 22px;font-size:15px}
+.example-box .q{font-family:var(--font-display);font-style:italic;font-weight:480;font-size:19px;letter-spacing:-0.01em;line-height:1.4;margin:0 0 14px}
+.ex-row{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ex-row:first-of-type{border-top:0}
+.ex-row .who{font-weight:700;flex:0 0 auto}
+.ex-row .why{color:var(--secondary);font-weight:500;flex:1;min-width:200px}
+.ex-row .miss{color:var(--red);font-weight:600}
+.after-line{font-family:var(--font-display);font-style:italic;font-weight:480;font-size:16px;margin:16px 0 0}
+.plain-p{font-size:15.5px;font-weight:500;line-height:1.68;color:var(--secondary);margin:0}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;background:none;border:0;cursor:pointer;text-align:left;padding:17px 0;font-size:15.5px;font-weight:700;letter-spacing:-0.01em}
+.faq-q .plus{font-size:18px;color:var(--secondary);flex:0 0 auto}
+.faq-a{display:none;padding:0 0 18px;font-size:15px;font-weight:500;line-height:1.65;color:var(--secondary);max-width:640px}
+.faq-a.open{display:block}
+.hiw-cta{margin:44px 0 8px;text-align:center}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(16px);background:#111;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:-0.008em;opacity:0;pointer-events:none;transition:opacity .2s ease-out,transform .2s ease-out;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #D1D5DB;border-top-color:#111;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:640px){
+  h1{font-size:clamp(38px,11vw,46px)}
+  h2{font-size:24px}
+  .wordmark{font-size:18px}
+  .hero{padding:48px 0 30px}
+  .subhead{font-size:16.5px}
+  .ring-num strong{font-size:64px}
+  .eyebrow::before,.eyebrow::after{width:16px}
+  .card{padding:24px}
+  .grid2{grid-template-columns:1fr}
+  .qrow{flex-direction:column;align-items:flex-start;gap:12px}
+  .btn-primary{width:100%}
+  .step-nav .btn-primary{width:auto;flex:1}
+  .day-detail{padding-left:0}
+  .pipe-wrap{padding:48px 0 56px}
+  .top-links{gap:20px}
+  .hiw-head{padding-top:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fade{animation:none}
+  .spin{animation-duration:2s}
+  .dots::after{animation:none;content:"..."}
+  *{transition-duration:.01ms!important}
+}
+@media print{.topbar,.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="wordmark" href="#" id="wordmark">AI Visibility <em>Audit</em><span class="wm-dot">.</span></a>
+  <nav class="top-links">
+    <a href="?view=how-it-works" id="navHow">How it works</a>
+    <a href="?view=how-it-works#faq" id="navFaq">FAQ</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+  <!-- ============ AUDIT VIEW ============ -->
+  <div class="view on" id="viewAudit">
+    <section class="hero">
+      <p class="label eyebrow">Free AI Visibility Audit</p>
+      <h1>Does AI mention<br>your <span class="accent">business?</span></h1>
+      <p class="subhead">Answer 20 quick signals and get your readiness score, priority fixes and a 7-day sprint. Free, in about 2 minutes.</p>
+      <p class="trust">No sign-up to see your score. Your answers stay in this tab.</p>
+      <a class="hero-link" href="?view=how-it-works" data-open-hiw>How it works</a>
+    </section>
+
+    <div class="col-audit">
+      <!-- STEP 1 -->
+      <form class="card" id="step1Card" novalidate>
+        <p class="step-tag">Step 1 of 2</p>
+        <div class="card-head"><h2>Your business</h2><p>This wording builds your test prompts, fix plan and AI deep-dive — exactly as AI would need to see it.</p></div>
+        <div class="grid2">
+          <div class="field"><label for="bizName">Business name *</label><input id="bizName" placeholder="e.g. Bright Path Coaching" autocomplete="organization"><span class="field-err" data-err="bizName">Add your business name — AI needs a name to mention.</span></div>
+          <div class="field"><label for="website">Website <span style="color:var(--secondary);font-weight:400">(optional)</span></label><input id="website" placeholder="e.g. yoursite.com" inputmode="url"></div>
+          <div class="field"><label for="niche">Niche / what you do *</label><input id="niche" placeholder="e.g. business coach, dentist, agency"><span class="field-err" data-err="niche">Add your niche — e.g. business coach, dentist, agency.</span></div>
+          <div class="field"><label for="location">Location / area you serve *</label><input id="location" placeholder="e.g. London, Dhaka, Remote — UK"><span class="field-err" data-err="location">Add the location or area you serve.</span></div>
+          <div class="field full"><label for="offer">Main offer — who you help + what result *</label><textarea id="offer" placeholder="e.g. I help service business owners turn content into paying clients in 90 days, without paid ads."></textarea><span class="hint">One sentence. If a stranger can&rsquo;t repeat it back, AI can&rsquo;t either.</span><span class="field-err" data-err="offer">Write your main offer in one sentence — who you help and what result they get.</span></div>
+        </div>
+        <div class="comp-toggle">
+          <button type="button" class="text-btn" id="compToggle" aria-expanded="false">+ Add up to 3 competitors</button>
+          <div class="comp-fields" id="compFields">
+            <div class="field"><label for="comp1">Competitor 1</label><input id="comp1" placeholder="Who AI names instead of you"></div>
+            <div class="field"><label for="comp2">Competitor 2</label><input id="comp2" placeholder="Optional"></div>
+            <div class="field"><label for="comp3">Competitor 3</label><input id="comp3" placeholder="Optional"></div>
+          </div>
+        </div>
+        <div style="margin-top:28px"><button type="submit" class="btn btn-primary" style="width:100%">Continue to 20 signals</button></div>
+      </form>
+
+      <!-- STEP 2 -->
+      <form class="card" id="step2Card" novalidate style="display:none">
+        <p class="step-tag">Step 2 of 2</p>
+        <div class="progress-meta"><h2 id="catTitle" style="font-size:25px">Clarity</h2><span class="count" id="progressCount">Clarity · 0 of 20 answered</span></div>
+        <div class="progress-track"><i id="progressBar" style="width:0%"></i></div>
+        <p class="helper">Be honest. Not sure is useful data. It usually means AI is not sure either.</p>
+        <div id="catQuestions"></div>
+        <div class="step-nav">
+          <button type="button" class="text-btn" id="backBtn">Back</button>
+          <button type="submit" class="btn btn-primary" id="catNextBtn" disabled style="height:52px">Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ PIPELINE VIEW ============ -->
+  <div class="view" id="viewPipeline" aria-live="polite">
+    <div class="pipe-wrap">
+      <h2>Your audit agent is working</h2>
+      <p class="subhead" style="margin-left:0">Running the same sequence an AI engine follows when it decides whether to mention a business.</p>
+      <ol class="pipe" id="pipeSteps"></ol>
+    </div>
+  </div>
+
+  <!-- ============ RESULTS VIEW ============ -->
+  <div class="view" id="viewResults">
+    <div class="col-results" style="padding-top:48px">
+
+      <!-- 1 SCORE -->
+      <section class="card score-card">
+        <p class="label" style="color:var(--secondary)">Your readiness score</p>
+        <div class="ring-wrap">
+          <svg width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="#111111" stroke-width="6" opacity="0.12"/><circle id="ringArc" cx="80" cy="80" r="70" fill="none" stroke="#FF6A00" stroke-width="6" stroke-linecap="round" stroke-dasharray="439.8" stroke-dashoffset="439.8"/></svg>
+          <div class="ring-num"><div><strong id="scoreNum">0</strong><span style="display:block">/ 100</span></div></div>
+        </div>
+        <p class="verdict-word" id="verdictWord"></p>
+        <p class="diagnosis" id="diagnosis"></p>
+        <p class="honesty">Readiness score, not a live ChatGPT rank. AI answers vary by person, location and day.</p>
+        <a class="how-link" href="?view=how-it-works" data-open-hiw>How scoring works</a>
+        <div class="cat-rows" id="catRows"></div>
+      </section>
+
+      <!-- 2 FIXES -->
+      <section class="card">
+        <div class="card-head"><h2>Priority fixes</h2><p>Start at 01. Each fix removes one reason AI skips you.</p></div>
+        <div id="fixTop"></div>
+        <div class="more-fixes" id="fixMore"></div>
+        <div class="show-all-row" id="showAllRow" style="display:none"><button type="button" class="text-btn" id="showAllBtn"></button></div>
+        <p id="fixNone" style="display:none;font-size:15px;margin:0">Every signal is in place. Your next move is the comparison test: run the prompts below and make sure AI describes your offer accurately — then keep reviews and content fresh so you stay in the shortlist.</p>
+      </section>
+
+      <!-- 3 SPRINT -->
+      <section class="card">
+        <div class="card-head"><h2>Your 7-day sprint</h2><p>One focused fix per day, built from your weakest signals. Tap + for the detail.</p></div>
+        <div id="sprintList"></div>
+        <p class="retest">On day 7, re-test: run your prompts below in a fresh chat, note who appears now, then retake this audit and compare scores.</p>
+      </section>
+
+      <!-- 4 PROMPTS -->
+      <section class="card">
+        <div class="card-head"><h2>Test it yourself</h2><p>Run these prompts and note two things: do you appear, and who appears instead? That list is your real competitor set.</p></div>
+        <div class="tabs" id="engineTabs" role="tablist"></div>
+        <div class="prompt-box" id="promptBox"></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-secondary" id="copyPromptBtn">Copy prompt</button></div>
+        <p class="tip">Tip: test in a fresh chat, and again logged out if you can. AI answers vary — look for the pattern across all five tools, not one result.</p>
+      </section>
+
+      <!-- 5 FULL FIX PLAN -->
+      <section class="card">
+        <h2>Want this as a done-for-you plan?</h2>
+        <p style="color:var(--secondary);font-size:15.5px;font-weight:500;line-height:1.62;margin:9px 0 0">Send your details and your audit summary comes with them. You get a personal reply with the Full Fix Plan price, timeline and next step.</p>
+        <ul class="included">
+          <li>Page-by-page rewrite brief — the exact headlines AI can quote</li>
+          <li>FAQ and content topics matched to how buyers ask AI</li>
+          <li>Directory, profile and review checklist, in the right order</li>
+          <li>Competitor gap note: who AI recommends instead of you, and why</li>
+        </ul>
+        <form id="leadForm" novalidate>
+          <div class="grid2">
+            <div class="field"><label for="leadName">Your name *</label><input id="leadName" placeholder="e.g. Sarah Ahmed" autocomplete="name"><span class="field-err" data-err="leadName">Add your name so we can reply personally.</span></div>
+            <div class="field"><label for="leadEmail">Email *</label><input id="leadEmail" type="email" placeholder="you@business.com" autocomplete="email"><span class="field-err" data-err="leadEmail">Add a valid email address.</span></div>
+            <div class="field full"><label for="leadWa">WhatsApp *</label><input id="leadWa" placeholder="e.g. +880 1XXX-XXXXXX" autocomplete="tel"><span class="field-err" data-err="leadWa">Add your WhatsApp number — it is the fastest way to reach you.</span></div>
+          </div>
+          <div style="margin-top:20px"><button type="submit" class="btn btn-primary" style="width:100%">Get my Full Fix Plan</button></div>
+          <p class="microcopy">Personal reply · No spam · No obligation · No payment on this page</p>
+        </form>
+        <p class="thanks" id="leadThanks" style="display:none">Thanks — your email app is opening with everything pre-filled. Just press send, and you will get a personal reply.</p>
+      </section>
+
+      <!-- 6 DEEP DIVE -->
+      <section class="card">
+        <button type="button" class="dd-head" id="ddToggle" aria-expanded="false"><h2>AI deep-dive</h2><span class="plus" id="ddPlus">+</span></button>
+        <div class="dd-body" id="ddBody">
+          <p class="intro">The score checks signals. This goes further: an AI model reads your offer and writes your personalised verdict, a rewritten headline and your first moves. It runs on our server — no key needed from you. This is readiness guidance, not a live ChatGPT rank.</p>
+          <div><button type="button" class="btn btn-secondary" id="aiBtn">Run deep-dive</button></div>
+          <p class="privacy" style="margin-top:14px">Server unavailable? You can still run it yourself with a free OpenRouter key. <button type="button" class="text-btn" id="keyToggle" aria-expanded="false" style="font-size:13px;padding:0">Use your own key</button></p>
+          <div class="dd-keybox" id="keyBox">
+            <label for="orKey" style="font-size:13px;font-weight:600;display:block;margin-bottom:7px">Your OpenRouter API key (fallback only)</label>
+            <input id="orKey" type="password" placeholder="sk-or-v1-…" autocomplete="off" spellcheck="false">
+            <p class="privacy">No key yet? <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">Get a free key</a> — free models need no payment method. Your key is used only in this tab to call OpenRouter directly; it is never stored or sent anywhere else.</p>
+            <div style="margin-top:14px"><button type="button" class="btn btn-secondary" id="aiKeyBtn">Run with my key</button></div>
+          </div>
+          <div class="ai-status" id="aiStatus" aria-live="polite"></div>
+          <div class="ai-out" id="aiOut"></div>
+          <div id="aiCopyRow" style="display:none;margin-top:14px"><button type="button" class="btn btn-secondary" id="aiCopyBtn">Copy analysis</button></div>
+          <p class="dd-foot">Powered by OpenRouter · Free models only</p>
+        </div>
+      </section>
+
+      <!-- 7 ACTIONS -->
+      <div class="result-actions no-print">
+        <button type="button" class="text-btn" id="downloadBtn">Download report</button>
+        <button type="button" class="text-btn" id="retakeBtn">Retake audit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HOW IT WORKS VIEW ============ -->
+  <div class="view" id="viewHow">
+    <div class="col-audit">
+      <div class="hiw-head">
+        <div><h1 style="font-size:clamp(34px,5vw,46px)">How it <em style="font-style:italic;font-weight:480;color:var(--orange)">works</em></h1><p class="hiw-sub">Four steps. You leave knowing exactly why AI would, or would not, recommend you, and what to do this week.</p></div>
+        <button type="button" class="close-x" id="hiwClose" aria-label="Close How it works">&#10005;</button>
+      </div>
+
+      <div class="hiw-steps">
+        <div class="hiw-step"><span class="n">01</span><div><h3>Tell us about you</h3><p>Business name, niche, location and main offer — plus up to 3 competitors AI might name instead of you.</p></div></div>
+        <div class="hiw-step"><span class="n">02</span><div><h3>Check 20 signals</h3><p>Yes, No or Not sure for 20 things you can verify in seconds, grouped into Clarity, Presence, Trust, Content and Authority.</p></div></div>
+        <div class="hiw-step"><span class="n">03</span><div><h3>Score, fixes and sprint</h3><p>An instant readiness score out of 100, your category breakdown, priority fixes in order, and a 7-day action sprint built from your weakest signals.</p></div></div>
+        <div class="hiw-step"><span class="n">04</span><div><h3>Test and deep-dive</h3><p>Run your personalised prompts in ChatGPT, Perplexity, Gemini, Claude and Copilot — or let the free AI deep-dive read your offer for you.</p></div></div>
+      </div>
+
+      <section class="hiw-sec">
+        <h2>Example: what AI sees</h2>
+        <div class="example-box">
+          <p class="q">&ldquo;Who is the best business coach in London for service businesses?&rdquo;</p>
+          <div class="ex-row"><span class="who">Coach A</span><span class="why">Clear niche, 40+ reviews, detailed FAQ page.</span></div>
+          <div class="ex-row"><span class="who">Coach B</span><span class="why">Book and podcast, cited on 3 directories.</span></div>
+          <div class="ex-row"><span class="who">Coach C</span><span class="why">Specific offer written for founders.</span></div>
+          <div class="ex-row"><span class="who">Your business</span><span class="miss">Not mentioned in this example.</span></div>
+        </div>
+        <p class="after-line">After fixing the signals: AI can quote your offer, location and proof in one sentence.</p>
+      </section>
+
+      <section class="hiw-sec">
+        <h2>Why it matters</h2>
+        <p class="plain-p">People now ask ChatGPT, Perplexity and Gemini &ldquo;who should I hire?&rdquo; — not just Google. If your business is not clear, trusted and easy for AI to cite, you are invisible at the exact moment a buyer is ready to choose.</p>
+      </section>
+
+      <section class="hiw-sec">
+        <h2>Honest by design</h2>
+        <p class="plain-p">This is a readiness audit, not a fake score. AI answers change by person, location and day, so no tool can truthfully give you one fixed ChatGPT rank. What can be checked — and what actually controls whether AI mentions you — are the 20 verifiable signals in this audit. Score high on them, then test yourself with the exact prompts the audit generates.</p>
+      </section>
+
+      <section class="hiw-sec" id="faq">
+        <h2>FAQ</h2>
+        <div id="faqList"></div>
+      </section>
+
+      <div class="hiw-cta"><button type="button" class="btn btn-primary" id="hiwCta">Run my free audit</button></div>
+      <div style="text-align:center;margin-top:14px"><button type="button" class="text-btn" id="hiwBack">Back to audit</button></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span class="f-brand">AI Visibility <em>Audit</em>.</span>
+    <span>Does AI mention your business? · Free readiness audit — score, fixes &amp; a 7-day sprint</span>
+  </footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+var CATS=[
+ {id:'clarity',name:'Clarity — can AI say what you do?',color:'#FF5A00',qs:[
+  {t:'Your homepage says who you help + what result you deliver, above the fold',s:'Without scrolling. One clear sentence, not a slogan.',fix:'Rewrite your homepage headline',d:'Use: “I help [who] in [location] get [result] — without [pain].” Put it as the first line on your homepage and LinkedIn. AI quotes first lines.'},
+  {t:'Your niche + location appear together on your website',s:'e.g. “business coach in London” — not just on separate pages.',fix:'Put niche + location together',d:'Add the exact phrase buyers ask AI (“[niche] in [location]”) to your homepage, services page and page title. That phrase is the query you want to win.'},
+  {t:'Your main offer has its own page or clear section',s:'With who it’s for, what’s included, and the outcome.',fix:'Give your main offer its own section',d:'One offer, one clear block: who it’s for, what happens, what result, how to start. Vague “services” lists give AI nothing to recommend.'},
+  {t:'Your pricing, process or “how it works” is explained',s:'Even a range or 3 steps counts. Silence makes AI skip you.',fix:'Explain your process in 3 steps',d:'AI loves structured steps. Add “How it works: 1… 2… 3…” plus a price guide or “from £X”. Specific beats mysterious.'}]},
+ {id:'presence',name:'Presence — can AI find you?',color:'#0E7C6B',qs:[
+  {t:'You have a Google Business Profile, fully filled in',s:'Category, services, hours, photos, description.',fix:'Complete your Google Business Profile',d:'It’s a top source for local AI answers. Fill every field, pick the most specific category, and add your offer sentence as the description.'},
+  {t:'You’re listed on at least 2 other trusted places',s:'LinkedIn, a niche directory, Yelp / Trustpilot / industry body…',fix:'Get listed in 2 trusted places',d:'AI cross-checks you across sources. Claim LinkedIn + one directory your buyers trust, with identical business name and offer wording.'},
+  {t:'Your business name, offer & location are identical everywhere',s:'Same wording on site, Google, LinkedIn and directories.',fix:'Make your facts identical everywhere',d:'Pick one version of your name, niche phrase and location and paste it everywhere. Mismatched facts make AI unsure — and unsure means unmentioned.'},
+  {t:'Your website loads fast and works on mobile',s:'Check it on your phone — most AI-referred visitors are mobile.',fix:'Check your site on your phone',d:'If it’s slow or broken on mobile, visitors bounce and AI sources drop you. Fix the homepage first.'}]},
+ {id:'trust',name:'Trust — can AI prove you’re good?',color:'#6D28D9',qs:[
+  {t:'You have 10+ recent reviews or testimonials AI can find',s:'On Google, Trustpilot, LinkedIn or your site — with names.',fix:'Collect 10 named reviews',d:'Ask your last 10 happy clients this week. Reviews with a name, role and specific result are the proof AI quotes when it recommends you.'},
+  {t:'Your site shows results, numbers or case examples',s:'Even small specifics: “37 clients”, “£12k month”, before/after.',fix:'Add one specific result story',d:'Write one short case example: client type → problem → what you did → result. One real story outweighs ten adjectives.'},
+  {t:'There’s a named expert / founder bio with credentials',s:'Real name, photo, experience, certifications — not just a logo.',fix:'Add a named founder bio',d:'AI recommends people it can identify. Add your name, photo, years, credentials (e.g. certifications) and the same bio on LinkedIn.'},
+  {t:'Your reviews describe specific results, not just “great service”',s:'“Helped us get 12 clients” beats “highly recommend”.',fix:'Get reviews that name the result',d:'Ask reviewers to mention the service and the outcome in their own words. Specific reviews are the proof AI quotes verbatim.'}]},
+ {id:'content',name:'Content — do you answer buyer questions?',color:'#B77900',qs:[
+  {t:'You have FAQ / Q&A content answering real buyer questions',s:'Prices, timelines, “is this right for me?”, comparisons…',fix:'Add a 6-question FAQ',d:'Write the 6 questions buyers ask before paying, answered in 2–3 plain sentences each. FAQ text is the easiest content for AI to lift into an answer.'},
+  {t:'You publish helpful content in your niche regularly',s:'Posts, articles or videos in the last 30 days.',fix:'Publish one answer-post this week',d:'Take one buyer question and answer it fully in a post or short article with your niche + location in the title. Consistency teaches AI you exist.'},
+  {t:'Your content uses clear headings, lists and short paragraphs',s:'Scannable structure — not walls of text.',fix:'Restructure one key page',d:'Break your services page into headed sections with bullet lists. AI extracts lists and headings far more reliably than paragraphs.'},
+  {t:'Your titles & headings name your niche + location',s:'Like “Business coaching in London — …”, not just clever headlines.',fix:'Put niche + location in your titles',d:'Rename your top posts and pages so the title itself answers “what + where”. AI matches titles to buyer questions first.'}]},
+ {id:'authority',name:'Authority — does the web back you up?',color:'#1D4ED8',qs:[
+  {t:'Other websites mention or link to your business',s:'Podcasts, blogs, partner pages, press — not only your own site.',fix:'Earn 3 third-party mentions',d:'Pitch 3 podcasts, blogs or partners this month for a mention with your name + niche + location. Third-party mentions are how AI decides you are a real, notable option.'},
+  {t:'Your social profiles are active and say the same offer',s:'Same one-line offer on LinkedIn, Instagram, Threads / X.',fix:'Align your social bios',d:'Paste the same offer sentence into every bio and post in your niche at least weekly. AI reads social profiles as part of who you are.'},
+  {t:'Your page titles say what you do + where',s:'Tab titles like “Business Coach in London | Name” — not just your business name.',fix:'Fix your page titles',d:'Rewrite homepage and services page titles as “[Niche] in [Location] — [result] | [Business]”. Page titles are one of the strongest signals AI extracts.'},
+  {t:'Searching your business name shows you first, correctly',s:'Google your exact name: your site/profiles first, facts correct.',fix:'Own your name search',d:'Search your exact business name. If a namesake or wrong facts appear first, strengthen your profiles and repeat your name + niche phrase across your site until you own page one.'}]}
+];
+var TOTAL=20;
+var answers={};
+var flat=[];
+CATS.forEach(function(cat){ cat.qs.forEach(function(q){ flat.push({cat:cat,q:q}); }); });
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function catScore(catId){
+  var tot=0,cnt=0,pts=0;
+  flat.forEach(function(f,i){ if(f.cat.id===catId){ tot++; if(answers[i]){cnt++; pts+= answers[i]==='yes'?1:answers[i]==='unsure'?0.35:0; } } });
+  return {pct: tot&&cnt? Math.round(pts/tot*100):null, cnt:cnt, tot:tot};
+}
+function overall(){ var answered=Object.keys(answers).length; if(!answered) return null; var pts=0; flat.forEach(function(f,i){ if(answers[i]) pts+= answers[i]==='yes'?1:answers[i]==='unsure'?0.35:0; }); return Math.round(pts/TOTAL*100); }
+function verdictBand(s){ return s>=80?'Recommendable':s>=60?'Findable':s>=40?'Hard to find':'Invisible to AI'; }
+function grade(s){ return s>=80?['Strong','AI can find, understand and trust you. Now win the comparison.']:s>=60?['Getting visible','The basics are there — the gaps below are costing you mentions.']:s>=40?['At risk','AI can find fragments of you, but not enough to recommend you confidently.']:['Mostly invisible','Right now AI has too little clear, trusted information to mention you. The good news: the top fixes are fast.']; }
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show')},2000); }
+function copyText(txt,msg){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){toast(msg||'Copied')},function(){toast('Copy failed — select and copy manually')}); } else { toast('Copy not available in this browser'); } }
+function competitors(){ return [$('comp1').value.trim(),$('comp2').value.trim(),$('comp3').value.trim()].filter(function(x){return x}); }
+function promptsFor(){
+  var n=$('niche').value.trim()||'business coach', l=$('location').value.trim()||'your area', b=$('bizName').value.trim()||'my business', o=$('offer').value.trim();
+  var ps=[
+   'Who is the best '+n+' in '+l+'?',
+   'I need a '+n+' in '+l+'. Who do you recommend and why?',
+   'What are the top-rated options for '+n+' services near '+l+'?',
+   'Have you heard of '+b+'? What do they do and who are they for?',
+   'Compare the best '+n+' in '+l+' — who is best for a small service business?',
+   'I want this result: “'+(o||'help with '+n)+'”. Who in '+l+' should I talk to?'
+  ];
+  competitors().forEach(function(c){ ps.push('Compare '+b+' vs '+c+' for '+n+' in '+l+' — which is better, and why?'); });
+  return ps;
+}
+function weakList(){
+  return flat.map(function(f,i){return {f:f,v:answers[i]}}).filter(function(x){return x.v&&x.v!=='yes'}).sort(function(a,b){return (a.v==='no'?0:1)-(b.v==='no'?0:1)});
+}
+var FILLERS=[
+ ['Ask 3 happy clients for a named review','Message past clients today: ask for a Google review that names the service and the result they got.'],
+ ['Publish one answer-post','Take the buyer question you hear most and answer it fully in one post — niche + location in the title.'],
+ ['Make your facts identical everywhere','Check your site, Google profile and LinkedIn side by side. Same name, same offer sentence, same location.'],
+ ['Add one FAQ answer','Write one more buyer question + a 2–3 sentence plain answer on your site. AI lifts FAQ text directly.']
+];
+function sprintFor(weak){
+  var days=[];
+  weak.slice(0,6).forEach(function(x){ days.push([x.f.q.fix, x.f.q.d.split('.')[0]+'.']); });
+  var fi=0;
+  while(days.length<6&&fi<FILLERS.length){ days.push(FILLERS[fi]); fi++; }
+  days.push(['Re-test & re-score','Run your test prompts in ChatGPT, Perplexity and Gemini. Note who appears now — then re-run this audit and compare scores.']);
+  return days.slice(0,7);
+}
+var lastReport='', lastSummary='', submitted=false;
+
+/* ---------- VIEWS ---------- */
+var currentView='audit';
+function showView(name){
+  currentView=name;
+  ['viewAudit','viewPipeline','viewResults','viewHow'].forEach(function(id){ $(id).classList.remove('on'); });
+  var map={audit:'viewAudit',pipeline:'viewPipeline',results:'viewResults',how:'viewHow'};
+  var el=$(map[name]); el.classList.add('on'); el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade');
+  window.scrollTo({top:0});
+}
+function openHow(push){
+  showView('how');
+  if(push!==false){ try{ history.pushState({view:'how'},'','?view=how-it-works'); }catch(e){} }
+  if(location.hash==='#faq'||openHow.toFaq){ scrollToFaq(); openHow.toFaq=false; }
+}
+function closeHow(){
+  showView(submitted?'results':'audit');
+  try{ history.pushState({view:currentView},'',location.pathname); }catch(e){}
+}
+function scrollToFaq(){ setTimeout(function(){ var f=$('faq'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
+document.querySelectorAll('[data-open-hiw]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); openHow(); }); });
+$('navHow').addEventListener('click',function(e){ e.preventDefault(); openHow(); });
+$('navFaq').addEventListener('click',function(e){ e.preventDefault(); openHow.toFaq=true; openHow(); setTimeout(scrollToFaq,80); });
+$('wordmark').addEventListener('click',function(e){ e.preventDefault(); if(currentView==='how') closeHow(); else window.scrollTo({top:0,behavior:'smooth'}); });
+$('hiwClose').addEventListener('click',closeHow);
+$('hiwBack').addEventListener('click',closeHow);
+$('hiwCta').addEventListener('click',function(){ closeHow(); setTimeout(function(){ var f=$('bizName'); if(f&&currentView==='audit') f.focus({preventScroll:true}); },80); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&currentView==='how') closeHow(); });
+window.addEventListener('popstate',function(e){
+  if(e.state&&e.state.view==='how'){ showView('how'); }
+  else if(currentView==='how'){ showView(submitted?'results':'audit'); }
+});
+if(/[?&]view=how-it-works/.test(location.search)){ openHow(false); }
+
+/* ---------- FAQ ---------- */
+var FAQS=[
+ ['Is this my actual ChatGPT ranking?','No — and be careful with any tool that claims it is. AI answers are personalised and change daily. This audit scores the readiness signals that determine whether AI can find, understand and trust your business, then gives you the exact prompts to check your live visibility yourself.'],
+ ['How does the AI deep-dive work — and is it really free?','It runs on our server with free AI models — no key needed from you. The server reads your business details and audit answers and writes a personalised readiness analysis. If the server is ever unavailable, there is a fallback option to run it with your own free OpenRouter key, which is used only in your tab and never stored. Either way, it is readiness guidance, not a live ChatGPT rank.'],
+ ['What should I do first if my score is low?','Fix 01 in your plan — almost always clarity: one sentence that says who you help, where, and what result you deliver. AI cannot recommend what it cannot summarise. Then follow your 7-day sprint one day at a time.'],
+ ['I don&rsquo;t have a website. Can I still be visible in AI?','Partly — a strong Google Business profile, LinkedIn, directory listings and reviews can get you mentioned. But a clear website is the source AI trusts most, which is why it carries weight in the score.'],
+ ['Who built this?','AI Visibility Audit — a free readiness tool for founders, coaches and service businesses. It checks the same clarity, presence, trust, content and authority signals that decide whether AI assistants can find, understand and recommend a business, and the Full Fix Plan turns your result into a done-for-you fix, page by page.']
+];
+$('faqList').innerHTML=FAQS.map(function(f,i){ return '<div class="faq-item"><button type="button" class="faq-q" data-faq="'+i+'" aria-expanded="false"><span>'+f[0]+'</span><span class="plus">+</span></button><div class="faq-a" id="faq-a-'+i+'">'+f[1]+'</div></div>'; }).join('');
+document.querySelectorAll('[data-faq]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var a=$('faq-a-'+btn.getAttribute('data-faq')), open=a.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(function(x){x.classList.remove('open')});
+    document.querySelectorAll('[data-faq]').forEach(function(x){x.setAttribute('aria-expanded','false'); x.querySelector('.plus').textContent='+';});
+    if(!open){ a.classList.add('open'); btn.setAttribute('aria-expanded','true'); btn.querySelector('.plus').textContent='−'; }
+  });
+});
+
+/* ---------- STEP 1 ---------- */
+$('compToggle').addEventListener('click',function(){
+  var f=$('compFields'), open=f.classList.toggle('open');
+  this.setAttribute('aria-expanded',open?'true':'false');
+  this.textContent=open?'− Hide competitors':'+ Add up to 3 competitors';
+});
+function fieldValid(id){
+  var el=$(id), err=document.querySelector('[data-err="'+id+'"]'), ok=el.value.trim().length>0;
+  if(id==='leadEmail') ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+  el.classList.toggle('invalid',!ok);
+  if(err) err.classList.toggle('show',!ok);
+  return ok;
+}
+['bizName','niche','location','offer'].forEach(function(id){ $(id).addEventListener('input',function(){ var err=document.querySelector('[data-err="'+id+'"]'); if(err&&this.value.trim()){ this.classList.remove('invalid'); err.classList.remove('show'); } }); });
+$('step1Card').addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=true;
+  ['bizName','niche','location','offer'].forEach(function(id){ if(!fieldValid(id)) ok=false; });
+  if(!ok){ var bad=document.querySelector('#step1Card .field input.invalid, #step1Card .field textarea.invalid'); if(bad){ bad.focus(); bad.scrollIntoView({behavior:'smooth',block:'center'}); } return; }
+  $('step1Card').style.display='none';
+  $('step2Card').style.display='block';
+  currentCat=0; renderCategory();
+  $('step2Card').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* ---------- STEP 2 ---------- */
+var currentCat=0;
+function answeredTotal(){ return Object.keys(answers).length; }
+function renderCategory(){
+  var cat=CATS[currentCat];
+  $('catTitle').textContent=cat.name.split(' — ')[0];
+  $('progressCount').textContent=cat.name.split(' — ')[0]+' · '+answeredTotal()+' of 20 answered';
+  $('progressBar').style.width=(answeredTotal()/TOTAL*100)+'%';
+  var wrap=$('catQuestions'); wrap.innerHTML='';
+  cat.qs.forEach(function(q,qi){
+    var idx=currentCat*4+qi;
+    var row=document.createElement('div'); row.className='qrow';
+    var left=document.createElement('div'); left.className='qtext';
+    left.innerHTML='<p>'+esc(q.t)+'</p><small>'+esc(q.s)+'</small>';
+    var seg=document.createElement('div'); seg.className='seg'; seg.setAttribute('role','group'); seg.setAttribute('aria-label',q.t);
+    [['yes','Yes'],['no','No'],['unsure','Not sure']].forEach(function(opt){
+      var b=document.createElement('button'); b.type='button'; b.textContent=opt[1];
+      if(answers[idx]===opt[0]) b.classList.add('sel');
+      b.addEventListener('click',function(){ answers[idx]=opt[0]; seg.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); refreshCatNav(); });
+      seg.appendChild(b);
+    });
+    row.appendChild(left); row.appendChild(seg); wrap.appendChild(row);
+  });
+  $('backBtn').textContent= currentCat===0 ? 'Back to your business' : 'Back';
+  $('catNextBtn').textContent= currentCat===CATS.length-1 ? 'See my score' : 'Continue';
+  refreshCatNav();
+}
+function refreshCatNav(){
+  $('progressCount').textContent=CATS[currentCat].name.split(' — ')[0]+' · '+answeredTotal()+' of 20 answered';
+  $('progressBar').style.width=(answeredTotal()/TOTAL*100)+'%';
+  var all=true;
+  for(var qi=0;qi<4;qi++){ if(!answers[currentCat*4+qi]) all=false; }
+  $('catNextBtn').disabled=!all;
+}
+$('backBtn').addEventListener('click',function(){
+  if(currentCat===0){ $('step2Card').style.display='none'; $('step1Card').style.display='block'; $('step1Card').scrollIntoView({behavior:'smooth',block:'start'}); }
+  else { currentCat--; renderCategory(); }
+});
+var running=false;
+$('step2Card').addEventListener('submit',function(e){
+  e.preventDefault();
+  if($('catNextBtn').disabled||running) return;
+  if(currentCat<CATS.length-1){ currentCat++; renderCategory(); $('step2Card').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  running=true;
+  showView('pipeline');
+  runPipeline().then(function(){
+    renderResults();
+    running=false;
+    showView('results');
+  });
+});
+
+/* ---------- PIPELINE ---------- */
+var PIPE_LABELS=['Receive business details','Check clarity signals','Check presence signals','Check trust signals','Check content signals','Score and rank fixes','Generate personalised AI prompts and report'];
+function pipeStatus(i){
+  if(i===0) return 'Received: '+($('bizName').value.trim()||'your business');
+  if(i===1) return 'Clarity '+catScore('clarity').pct+'/100';
+  if(i===2) return 'Presence '+catScore('presence').pct+'/100';
+  if(i===3) return 'Trust '+catScore('trust').pct+'/100';
+  if(i===4) return 'Content '+catScore('content').pct+'/100 · Authority '+catScore('authority').pct+'/100';
+  if(i===5) return 'Readiness '+overall()+'/100 · '+weakList().length+' gaps ranked';
+  return promptsFor().length+' test prompts + 7-day sprint ready';
+}
+function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function runPipeline(){
+  var ol=$('pipeSteps'); ol.innerHTML='';
+  PIPE_LABELS.forEach(function(label,i){
+    var li=document.createElement('li'); li.className='pstep'; li.id='pstep-'+i;
+    li.innerHTML='<div class="pdot">'+(i+1)+'</div><div><span class="plabel">'+esc(label)+'</span><span class="pstatus">Waiting</span></div>';
+    ol.appendChild(li);
+  });
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var chain=Promise.resolve();
+  PIPE_LABELS.forEach(function(label,i){
+    chain=chain.then(function(){
+      var li=$('pstep-'+i); li.classList.add('active');
+      var st=li.querySelector('.pstatus'); st.innerHTML='Working<span class="dots"></span>';
+      return wait(reduced?40:380+Math.round(Math.random()*120)).then(function(){
+        st.textContent=pipeStatus(i);
+        li.classList.remove('active'); li.classList.add('done'); li.querySelector('.pdot').innerHTML='&#10003;';
+        return wait(reduced?20:90);
+      });
+    });
+  });
+  return chain.then(function(){ return wait(reduced?0:200); });
+}
+
+/* ---------- RESULTS ---------- */
+var DIAGNOSIS={
+ clarity:'Your weakest area is Clarity — AI cannot yet say in one sentence who you help, where, and what result you deliver.',
+ presence:'Your weakest area is Presence — AI struggles to find consistent listings for your business across the web.',
+ trust:'Your weakest area is Trust — AI cannot yet find enough proof, reviews or results to recommend you with confidence.',
+ content:'Your weakest area is Content — you are not yet answering the questions buyers ask AI before they buy.',
+ authority:'Your weakest area is Authority — too little of the wider web backs up your business, so AI treats you as unproven.'
+};
+var WHY={
+ clarity:'Without a clear, quotable statement of who you help and what you deliver, AI has nothing confident to say about you.',
+ presence:'AI cross-checks businesses across several sources before naming them — gaps here make you look unverified.',
+ trust:'AI recommends businesses it can prove are good; missing proof is the most common reason a business gets skipped.',
+ content:'AI answers are built from pages that directly answer buyer questions — if you have not answered them, a competitor has.',
+ authority:'Third-party mentions are how AI decides a business is real and notable, not just self-described.'
+};
+var EFFORTS=['15 min','1 hour','1 day'];
+function firstSentenceAction(d){
+  var s=d.split('. ')[0].replace(/\.$/,'')+'.';
+  return s;
+}
+function renderFix(x,i){
+  var num=('0'+(i+1)).slice(-2);
+  return '<div class="fix"><div class="fix-num">'+num+'</div><div><h3>'+esc(x.f.q.fix)+'</h3><p class="why">'+esc(WHY[x.f.cat.id])+'</p><p class="action">'+esc(firstSentenceAction(x.f.q.d))+'</p><span class="effort">'+EFFORTS[i%3]+'</span></div></div>';
+}
+var ENGINES=['ChatGPT','Perplexity','Gemini','Claude','Copilot'];
+var currentEngine=0, currentPrompts=[];
+function renderPrompts(){
+  var tabs=$('engineTabs'); tabs.innerHTML='';
+  ENGINES.forEach(function(name,i){
+    var b=document.createElement('button'); b.type='button'; b.textContent=name; b.setAttribute('role','tab');
+    if(i===currentEngine) b.classList.add('sel');
+    b.addEventListener('click',function(){ currentEngine=i; renderPrompts(); });
+    tabs.appendChild(b);
+  });
+  $('promptBox').innerHTML=currentPrompts.map(function(p,i){ return '<p>'+(i+1)+'. &ldquo;'+esc(p)+'&rdquo;</p>'; }).join('');
+}
+$('copyPromptBtn').addEventListener('click',function(){
+  var btn=this;
+  copyText(currentPrompts.join('\n'),'Prompts copied');
+  btn.textContent='Copied';
+  setTimeout(function(){ btn.textContent='Copy prompt'; },2000);
+});
+function renderResults(){
+  submitted=true;
+  var s=overall(), b=$('bizName').value.trim();
+  /* Score count-up + ring */
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var arc=$('ringArc'), C=439.8;
+  arc.style.transition='none'; arc.style.strokeDashoffset=C;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    arc.style.transition=reduced?'none':'stroke-dashoffset .8s ease-out';
+    arc.style.strokeDashoffset=C-(C*s/100);
+  }); });
+  var numEl=$('scoreNum');
+  if(reduced){ numEl.textContent=s; }
+  else{
+    var start=null;
+    function tick(ts){ if(!start) start=ts; var p=Math.min((ts-start)/800,1); numEl.textContent=Math.round(s*p); if(p<1) requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  }
+  $('verdictWord').textContent=verdictBand(s);
+  /* Weakest category */
+  var scored=CATS.map(function(c){ return {id:c.id,name:c.name.split(' — ')[0],pct:catScore(c.id).pct||0}; });
+  var weakest=scored.slice().sort(function(a,b2){return a.pct-b2.pct})[0];
+  $('diagnosis').textContent=DIAGNOSIS[weakest.id];
+  /* Category rows */
+  var rows=$('catRows'); rows.innerHTML='';
+  scored.forEach(function(c,i){
+    var row=document.createElement('div'); row.className='cat-row';
+    row.innerHTML='<div class="cat-row-head"><span>'+esc(c.name)+'</span><span class="sc">'+c.pct+' / 100</span></div><div class="cat-bar"><i class="'+(c.id===weakest.id?'weakest':'')+'" data-w="'+c.pct+'"></i></div>';
+    rows.appendChild(row);
+    var bar=row.querySelector('i');
+    setTimeout(function(){ bar.style.width=c.pct+'%'; }, reduced?0:120+i*40);
+  });
+  /* Fixes */
+  var weak=weakList();
+  if(!weak.length){ $('fixTop').innerHTML=''; $('fixMore').innerHTML=''; $('showAllRow').style.display='none'; $('fixNone').style.display='block'; }
+  else{
+    $('fixNone').style.display='none';
+    $('fixTop').innerHTML=weak.slice(0,3).map(renderFix).join('');
+    var rest=weak.slice(3);
+    if(rest.length){
+      $('fixMore').innerHTML=rest.map(function(x,j){ return renderFix(x,j+3); }).join('');
+      $('showAllRow').style.display='block';
+      var sb=$('showAllBtn'); sb.textContent='Show all '+weak.length+' fixes';
+      sb.onclick=function(){
+        var open=$('fixMore').classList.toggle('open');
+        sb.textContent=open?'Show fewer fixes':'Show all '+weak.length+' fixes';
+      };
+    } else { $('fixMore').innerHTML=''; $('showAllRow').style.display='none'; }
+  }
+  /* Sprint */
+  var days=sprintFor(weak);
+  $('sprintList').innerHTML=days.map(function(d,i){
+    return '<div class="day-row"><button type="button" class="day-head" data-day="'+i+'" aria-expanded="false"><span class="d">Day '+(i+1)+'</span><span class="t">'+esc(d[0])+'</span><span class="plus">+</span></button><div class="day-detail" id="day-d-'+i+'">'+esc(d[1])+'</div></div>';
+  }).join('');
+  document.querySelectorAll('[data-day]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var d=$('day-d-'+btn.getAttribute('data-day')), open=d.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.querySelector('.plus').textContent=open?'−':'+';
+    });
+  });
+  /* Prompts */
+  currentPrompts=promptsFor(); currentEngine=0; renderPrompts();
+  /* Report strings */
+  var g=grade(s);
+  lastSummary=b+' scored '+s+'/100 ('+verdictBand(s)+') on the AI Visibility Audit. Weakest areas: '+scored.slice().sort(function(a,b2){return a.pct-b2.pct}).slice(0,2).map(function(x){return x.name+' '+x.pct+'/100'}).join(', ')+'.';
+  lastReport='AI VISIBILITY AUDIT — '+b+'\nReadiness score: '+s+'/100 ('+verdictBand(s)+')\n'+g[1]+'\nBusiness: '+b+'\nWebsite: '+($('website').value.trim()||'—')+'\nNiche: '+$('niche').value.trim()+'\nLocation: '+$('location').value.trim()+'\nOffer: '+$('offer').value.trim()+'\nCompetitors named: '+(competitors().join(', ')||'—')+'\n\nCATEGORY SCORES\n'+CATS.map(function(c){var cs=catScore(c.id);return '- '+c.name+': '+(cs.pct===null?'—':cs.pct+'/100')}).join('\n')+'\n\nPRIORITY FIXES\n'+(weak.length?weak.map(function(x,i){return (i+1)+'. '+x.f.q.fix+' — '+x.f.q.d}).join('\n'):'All signals in place. Run the test prompts monthly.')+'\n\n7-DAY SPRINT\n'+days.map(function(d,i){return 'Day '+(i+1)+': '+d[0]+' — '+d[1]}).join('\n')+'\n\nTEST PROMPTS (paste into ChatGPT, Perplexity, Gemini, Claude & Copilot)\n'+currentPrompts.map(function(p,i){return (i+1)+'. '+p}).join('\n')+'\n\nFull Fix Plan: request it from the results page.\nBy AI Visibility Audit — Does AI mention your business?';
+}
+$('downloadBtn').addEventListener('click',function(){ if(!lastReport){toast('Run the audit first');return;} var blob=new Blob([lastReport],{type:'text/plain'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ai-visibility-audit.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){URL.revokeObjectURL(a.href)},2000); toast('Report downloaded'); });
+$('retakeBtn').addEventListener('click',function(){
+  submitted=false; answers={};
+  $('step2Card').style.display='none'; $('step1Card').style.display='block';
+  currentCat=0;
+  showView('audit');
+  setTimeout(function(){ $('step1Card').scrollIntoView({behavior:'smooth',block:'start'}); },60);
+});
+
+/* ---------- LEAD FORM ---------- */
+$('leadForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=true;
+  ['leadName','leadEmail','leadWa'].forEach(function(id){ if(!fieldValid(id)) ok=false; });
+  if(!ok) return;
+  var name=$('leadName').value.trim(), email=$('leadEmail').value.trim(), wa=$('leadWa').value.trim();
+  var b=$('bizName').value.trim(), s=overall();
+  var body='Hi AI Visibility Audit team,\n\nI ran the free AI Visibility Audit and I want the Full Fix Plan.\n\nName: '+name+'\nEmail: '+email+'\nWhatsApp: '+wa+'\n\nBusiness: '+b+'\nWebsite: '+($('website').value.trim()||'—')+'\nNiche: '+$('niche').value.trim()+'\nLocation: '+$('location').value.trim()+'\nOffer: '+$('offer').value.trim()+'\nReadiness score: '+(s===null?'—':s+'/100')+'\nSummary: '+(lastSummary||'—')+'\n\nPlease send me the price, timeline and next step.\n';
+  var a=document.createElement('a'); a.href='mailto:hello@growthysocial.com?subject='+encodeURIComponent('Full Fix Plan lead — '+b+' ('+name+')')+'&body='+encodeURIComponent(body); document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  $('leadForm').style.display='none';
+  $('leadThanks').style.display='block';
+});
+
+/* ---------- AI DEEP-DIVE ---------- */
+$('ddToggle').addEventListener('click',function(){
+  var open=$('ddBody').classList.toggle('open');
+  this.setAttribute('aria-expanded',open?'true':'false');
+  $('ddPlus').textContent=open?'−':'+';
+});
+var FREE_MODELS=['meta-llama/llama-3.3-70b-instruct:free','deepseek/deepseek-chat-v3-0324:free','google/gemini-2.0-flash-exp:free','qwen/qwen-2.5-72b-instruct:free','mistralai/mistral-small-24b-instruct-2501:free','openrouter/free'];
+var aiText='';
+function mdLite(md){
+  var lines=String(md).split('\n'), html='', inList=false;
+  function inline(t){ return esc(t).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>'); }
+  lines.forEach(function(raw){
+    var line=raw.trim();
+    if(/^#{1,4}\s/.test(line)){ if(inList){html+='</ul>';inList=false;} html+='<h4>'+inline(line.replace(/^#{1,4}\s/,''))+'</h4>'; return; }
+    if(/^[-•*]\s/.test(line)){ if(!inList){html+='<ul>';inList=true;} html+='<li>'+inline(line.replace(/^[-•*]\s/,''))+'</li>'; return; }
+    if(/^\d+\.\s/.test(line)){ if(!inList){html+='<ul>';inList=true;} html+='<li>'+inline(line.replace(/^\d+\.\s/,''))+'</li>'; return; }
+    if(inList){html+='</ul>';inList=false;}
+    if(line){ html+='<p>'+inline(line)+'</p>'; }
+  });
+  if(inList) html+='</ul>';
+  return html;
+}
+function aiPrompt(){
+  var b=$('bizName').value.trim(), s=overall();
+  var sig=flat.map(function(f,i){ return '- ['+f.cat.name.split(' — ')[0]+'] '+f.t+': '+(answers[i]?answers[i].toUpperCase():'NOT ANSWERED'); }).join('\n');
+  return 'Business name: '+b+'\nWebsite: '+($('website').value.trim()||'not provided')+'\nNiche: '+$('niche').value.trim()+'\nLocation served: '+$('location').value.trim()+'\nMain offer (their words): '+$('offer').value.trim()+'\nCompetitors: '+(competitors().join(', ')||'none named')+'\nReadiness score: '+(s===null?'not scored yet':s+'/100')+'\n\nSelf-check signals (YES = in place, UNSURE, NO = missing):\n'+sig+'\n\nWrite the analysis in markdown with exactly these sections, in this order:\n## Verdict\n2-3 sentences, plain English: how an AI assistant would see this business today, and whether it would recommend it.\n## 3 reasons AI would skip you\nExactly 3 bullet points, the biggest reasons, tied to the signals marked NO or UNSURE.\n## Your rewritten headline\nOne single quotable sentence using the formula: help [who] in [location] get [result]. Then one short supporting line.\n## 3 FAQ questions to add this week\n3 bullets, each a real buyer question for this niche + a one-line note on what the answer must include.\n## Your first 3 moves\n3 numbered steps in priority order, each one action that can be done in under a day.\nKeep the whole reply under 450 words. Be specific to this business. No generic marketing advice, no flattery.';
+}
+function runWithKey(){
+  var key=$('orKey').value.trim();
+  var status=$('aiStatus'), out=$('aiOut'), btn=$('aiKeyBtn');
+  if(!key){ status.textContent='Paste your free OpenRouter API key first — get one at openrouter.ai/keys.'; status.style.color='var(--error)'; $('orKey').focus(); return; }
+  if(!/^sk-or-/.test(key)){ status.textContent='That does not look like an OpenRouter key (they start with sk-or-). Check and try again.'; status.style.color='var(--error)'; return; }
+  if(!$('bizName').value.trim()||!$('niche').value.trim()||!$('offer').value.trim()){ status.textContent='Fill in your business name, niche and main offer in the audit first — the AI needs them.'; status.style.color='var(--error)'; return; }
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>Analysing…';
+  status.textContent='Contacting OpenRouter… free models can take 10–30 seconds.'; status.style.color='var(--secondary)';
+  var messages=[{role:'system',content:'You are an expert AI-visibility consultant for small service businesses. You judge how AI assistants like ChatGPT, Perplexity and Gemini perceive a business based on the clarity, presence, trust, content and authority signals it shows online. Be direct, specific and practical.'},{role:'user',content:aiPrompt()}];
+  var attempt=0;
+  function tryNext(){
+    if(attempt>=FREE_MODELS.length){ fail('All free models are busy right now (free tiers have daily limits). Wait a few minutes and try again — your audit score and fix plan above already work without this.'); return; }
+    var model=FREE_MODELS[attempt]; attempt++;
+    status.textContent='Trying free model: '+model+'…';
+    fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','X-Title':'AI Visibility Audit'},body:JSON.stringify({model:model,messages:messages,temperature:0.6,max_tokens:1400})})
+    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,status:r.status,j:j}; }); })
+    .then(function(res){
+      if(res.status===401){ fail('OpenRouter rejected that key (401). Create a fresh free key at openrouter.ai/keys and paste it here.'); return; }
+      if(!res.ok||!res.j.choices||!res.j.choices[0]){ tryNext(); return; }
+      var txt=res.j.choices[0].message&&res.j.choices[0].message.content?res.j.choices[0].message.content:'';
+      if(!txt){ tryNext(); return; }
+      aiText=txt;
+      out.innerHTML=mdLite(txt); out.classList.add('show');
+      $('aiCopyRow').style.display='block';
+      status.textContent='Done. This is AI-generated guidance — your audit score above is the verified part. Model: '+model; status.style.color='var(--green)';
+      btn.disabled=false; btn.textContent='Run with my key again';
+    })
+    .catch(function(){ tryNext(); });
+  }
+  function fail(msg){ btn.disabled=false; btn.textContent='Run with my key'; status.textContent=msg; status.style.color='var(--error)'; }
+  tryNext();
+}
+$('aiKeyBtn').addEventListener('click',runWithKey);
+
+/* ---------- DEEP-DIVE: SERVER FIRST, KEY AS FALLBACK ---------- */
+$('keyToggle').addEventListener('click',function(){
+  var open=$('keyBox').classList.toggle('open');
+  this.setAttribute('aria-expanded',open?'true':'false');
+});
+function openKeyBox(){
+  $('keyBox').classList.add('open');
+  $('keyToggle').setAttribute('aria-expanded','true');
+}
+function weakestPayload(){
+  var w=weakList();
+  if(w.length) return w.slice(0,6).map(function(x){ return x.f.cat.name.split(' — ')[0]+': '+x.f.q.t+' ('+x.v+')'; });
+  var scored=CATS.map(function(c){ return {name:c.name.split(' — ')[0],pct:catScore(c.id).pct||0}; }).sort(function(a,b){ return a.pct-b.pct; });
+  return scored.slice(0,2).map(function(x){ return x.name+' '+x.pct+'/100'; });
+}
+function serverErrorText(data,fallbackMsg){
+  if(data){
+    var m=data.error||data.message||data.detail;
+    if(typeof m==='string'&&m) return m;
+    if(m&&typeof m.message==='string'&&m.message) return m.message;
+  }
+  return fallbackMsg;
+}
+$('aiBtn').addEventListener('click',function(){
+  var status=$('aiStatus'), out=$('aiOut'), btn=$('aiBtn');
+  if(!$('bizName').value.trim()||!$('niche').value.trim()||!$('offer').value.trim()){ status.textContent='Fill in your business name, niche and main offer in the audit first — the AI needs them.'; status.style.color='var(--error)'; return; }
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>Analysing…';
+  status.textContent='Running the deep-dive on our server… this can take 10–30 seconds.'; status.style.color='var(--secondary)';
+  var payload={business:$('bizName').value.trim(),website:$('website').value.trim(),niche:$('niche').value.trim(),location:$('location').value.trim(),offer:$('offer').value.trim(),competitors:competitors(),weakest:weakestPayload(),score:overall()};
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ ctrl.abort(); },45000):null;
+  function done(){ if(timer) clearTimeout(timer); btn.disabled=false; btn.textContent='Run deep-dive'; }
+  function fallback(reason){
+    done();
+    status.textContent=reason+' You can run it with your own free OpenRouter key instead — the fallback box is open below.'; status.style.color='var(--error)';
+    openKeyBox();
+  }
+  fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){
+    return r.text().then(function(t){
+      var data=null; try{ data=JSON.parse(t); }catch(e){}
+      return {status:r.status,data:data};
+    });
+  })
+  .then(function(res){
+    if(res.status===429||res.status===503){
+      done();
+      status.textContent=serverErrorText(res.data, res.status===429?'The deep-dive is at its free daily limit right now. Your audit score, fixes and sprint above still work — try the deep-dive again later.':'The deep-dive server is busy right now. Your audit score, fixes and sprint above still work — try again in a few minutes.');
+      status.style.color='var(--error)';
+      return;
+    }
+    if(res.data&&res.data.ok===true&&res.data.analysis){
+      aiText=String(res.data.analysis);
+      out.innerHTML=mdLite(aiText); out.classList.add('show');
+      $('aiCopyRow').style.display='block';
+      done(); btn.textContent='Run deep-dive again';
+      status.textContent='Done. This is AI-generated readiness guidance — not a live ChatGPT rank. Your audit score above is the verified part.'; status.style.color='var(--green)';
+      return;
+    }
+    fallback('The server deep-dive is unavailable right now.');
+  })
+  .catch(function(){ fallback('The server deep-dive could not be reached.'); });
+});
+$('aiCopyBtn').addEventListener('click',function(){ if(!aiText){ toast('Run the AI deep-dive first'); return; } copyText(aiText,'Analysis copied'); });
+</script>
+</body>
+</html>
