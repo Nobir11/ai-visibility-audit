@@ -11,11 +11,12 @@
 // Variables (Production), then redeploy. No paid plan needed (Hobby).
 
 const MODELS = [
+  "recursive/flint-v1.1:free",
+  "liquid/lfm-3-1.7b:free",
   "google/gemma-4-26b-a4b-it:free",
   "google/gemma-4-31b-it:free",
-  "recursive/flint-v1.1:free",
-  "baidu/ernie-5.5-flash-preview:free",
 ];
+// Updated 2026-12-07 ~13:25: ernie-5.5-flash-preview retired from OpenRouter free list (404 on 2026-12-07) — removed. flint-v1.1 + liquid/lfm-3-1.7b verified working same day; gemma models 429ing at midday but still listed. flint first because it answers fastest.
 
 // Best-effort guards. Serverless instances do not share memory, so these are
 // per-instance, not a hard global cap. The real hard cap is OpenRouter's
